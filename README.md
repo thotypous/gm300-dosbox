@@ -13,10 +13,35 @@ Below is my RIB which looks like it came straight from an ugly DIY projects cont
 
 ![](fig/rib.jpg)
 
+Alternatively, you can use off-the-shelf equipment as mentioned below.
+
+Tested RIBs:
+
+- [RLN4008B Programming Interface Box RIB For Motorola](https://www.ebay.com/itm/365265881999)
+  - [UL Listed 9V AC Power Adapter](https://www.amazon.com/dp/B06Y1LF8T5)
+
+Tested Programming Cables (need RIB):
+
+- [Programming Cable Motorola Radius Maxtrac GM300 M1225 CDM CDM1250 CM200 CM300](https://www.ebay.com/itm/350585751560)
+
+Tested USB/Serial Adapters:
+
+- [TRENDnet USB to Serial 9-Pin Converter Cable, TU-S9](https://www.amazon.com/dp/B0007T27H8/)
+
+**Note:** Under Linux, USB/Serial adapters with the Prolific chipset work just fine for programming your radio. You do not necessarily need an adapter with an FTDI chipset.
 
 ## Make sure your user can access /dev/ttyUSB0
 
 Depending on your Linux distro, you might have to add yourself to the `uucp` or `dialout` groups.
+
+On Debian/Ubuntu, this would be done with:
+
+```
+sudo usermod -aG dialout $USER
+exec su -l $USER
+```
+
+Depending on your distro you may have better results logging out with `exit` and logging back in or simply rebooting with `sudo reboot now`.
 
 If you get yourself in despair and want a quick hack, you may just `chmod 0666 /dev/ttyUSB0`.
 
@@ -24,6 +49,31 @@ If you get yourself in despair and want a quick hack, you may just `chmod 0666 /
 ## Run the container
 
 Just clone this repository and call `./run.sh`.
+
+On Debian/Ubuntu, you first need to install `git` and `docker`, then add yourself to the `docker` group:
+
+```
+sudo update && sudo apt install docker-compose git
+sudo usermod -aG docker $USER
+exec su -l $USER
+```
+
+Then clone the repository, change to the directory, and run the script:
+
+```
+git clone https://github.com/thotypous/gm300-dosbox.git
+cd gm300-dosbox
+./run.sh
+```
+
+If you don't see DOSBox boot up, your user may not have access to the `X` server.  
+Here is a command that allows local users on the machine access:
+
+```
+xhost local:
+```
+
+You can then try running `./run.sh` again.
 
 
 ## Follow the steps
